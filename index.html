@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Оксана Бобрович — эксперт по продаже недвижимости</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --bg-card: #fffefb;
+      --text: #2c2a26;
+      --text-muted: #5c5650;
+      --accent: #8b6f4a;
+      --accent-hover: #6d5538;
+      --line: #e8e0d4;
+      --shadow: 0 8px 32px rgba(44, 42, 38, 0.08);
+      --shadow-soft: 0 4px 20px rgba(44, 42, 38, 0.06);
+      --radius: 14px;
+      --max: 1100px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    .section {
+      margin-top: clamp(60px, 8vw, 96px);
+    }
+
+    .section:first-of-type {
+      margin-top: 0;
+    }
+
+    .section__title {
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      color: var(--text);
+      margin: 0 0 1.25em;
+      letter-spacing: 0.02em;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.5vw, 2.75rem);
+      font-weight: 600;
+      margin: 0 0 0.35em;
+      letter-spacing: 0.02em;
+    }
+
+    .hero__subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin: 0 0 0.5em;
+    }
+
+    .hero__loc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0 0 1.1em;
+    }
+
+    .hero__stats {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin: 0 0 1.4em;
+    }
+
+    .hero__lead {
+      font-size: 1rem;
+      color: var(--text);
+      margin: 0;
+      max-width: 28em;
+    }
+
+    .hero__photo {
+      position: relative;
+      padding: 14px;
+      border-radius: 18px;
+      background: #f4efe7;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      display: inline-block;
+    }
+
+    .hero__photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(139, 111, 74, 0.25);
+      pointer-events: none;
+    }
+
+    .hero__photo img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 14px;
+    }
+
+    /* What */
+    .list-plain {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .list-plain li {
+      position: relative;
+      padding-left: 1.15em;
+      margin-bottom: 0.7em;
+      font-size: 1.02rem;
+    }
+
+    .list-plain li:last-child {
+      margin-bottom: 0;
+    }
+
+    .list-plain li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.75;
+    }
+
+    /* Strengths */
+    .strengths {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5em 2.5em;
+    }
+
+    .strengths p {
+      margin: 0;
+      padding: 0.5em 0;
+      font-size: 1rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5em 1.35em;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin: 0 0 0.6em;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0.35em 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .card p:first-of-type {
+      margin-top: 0;
+    }
+
+    .card__arrow {
+      color: var(--accent);
+      font-size: 0.85em;
+    }
+
+    /* Contacts */
+    .contacts {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2em 1.75em;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contacts__row {
+      margin: 0 0 0.5em;
+      font-size: 1.02rem;
+    }
+
+    .contacts__row:last-of-type {
+      margin-bottom: 1.25em;
+    }
+
+    .contacts__label {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: inline-block;
+      min-width: 5.2em;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fffcf7 !important;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.7em 1.5em;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      box-shadow: 0 2px 12px rgba(139, 111, 74, 0.25);
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #fffcf7 !important;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero__photo {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .strengths {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero section">
+      <div class="hero__content">
+        <h1>Оксана Бобрович</h1>
+        <p class="hero__subtitle">Эксперт по продаже недвижимости</p>
+        <p class="hero__loc">Санкт-Петербург и дистанционно по России</p>
+        <p class="hero__stats">17+ лет практики · более 1000 сделок</p>
+        <p class="hero__lead">Провожу продажу квартиры под ключ — от подготовки объекта до получения вами денег.</p>
+      </div>
+      <div class="hero__photo">
+        <img src="oksana-portrait.png" alt="Оксана Бобрович" />
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="what-title">
+      <h2 id="what-title" class="section__title">Что я делаю</h2>
+      <ul class="list-plain">
+        <li>Провожу продажу квартиры под ключ</li>
+        <li>Организую процесс, веду переговоры</li>
+        <li>Проверяю риски и контролирую сделку</li>
+        <li>Довожу до получения вами денег</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="strengths-title">
+      <h2 id="strengths-title" class="section__title">Сильные стороны</h2>
+      <div class="strengths">
+        <p>стратегия продажи</p>
+        <p>переговоры</p>
+        <p>юридическое сопровождение</p>
+        <p>безопасные расчёты</p>
+        <p>сложные сделки</p>
+        <p>межрегиональные сделки</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-title">
+      <h2 id="work-title" class="section__title">Примеры работы</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Продажа квартиры в Санкт-Петербурге</h3>
+          <p><span class="card__arrow">→</span> подготовка, стратегия, переговоры</p>
+          <p><span class="card__arrow">→</span> продажа по цене и в срок</p>
+        </article>
+        <article class="card">
+          <h3>Цепочка сделок</h3>
+          <p><span class="card__arrow">→</span> проверка и координация</p>
+          <p><span class="card__arrow">→</span> сделка без срывов</p>
+        </article>
+        <article class="card">
+          <h3>Межрегиональная сделка</h3>
+          <p><span class="card__arrow">→</span> дистанционное оформление</p>
+          <p><span class="card__arrow">→</span> завершение и регистрация</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section__title">Контакты</h2>
+      <div class="contacts">
+        <p class="contacts__row"><span class="contacts__label">Telegram:</span> <a href="https://t.me/OxanaBobrovich">@OxanaBobrovich</a></p>
+        <p class="contacts__row"><span class="contacts__label">Телефон:</span> <a href="tel:+79119298975">+7 (911) 929-89-75</a></p>
+        <a class="btn" href="https://t.me/OxanaBobrovich" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
